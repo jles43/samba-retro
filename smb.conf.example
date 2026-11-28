@@ -1,0 +1,57 @@
+# Samba Retro - example configuration
+#
+# Copy this file to smb.conf and adjust the settings
+# marked with "Customize".
+#
+# Keep smb.conf local; do not commit it to Git.
+
+[global]
+    # Customize: local workgroup and server NetBIOS name
+    workgroup = WORKGROUP
+    netbios name = MYLINUX
+
+    security = user
+
+    # Legacy SMB dialects required by older clients
+    min protocol = LANMAN1
+    max protocol = NT1
+
+    # Legacy authentication
+    encrypt passwords = yes
+    lanman auth = yes
+    ntlm auth = yes
+
+    # Persistent authentication database
+    passdb backend = smbpasswd
+    smb passwd file = /opt/samba/private/smbpasswd
+
+    # Customize: server IP address and network prefix
+    interfaces = lo 192.168.1.10/24
+    bind interfaces only = yes
+
+    # Customize: IP addresses of authorized clients
+    # Keep localhost and deny all other hosts
+    hosts allow = 127.0.0.1 192.168.1.20 192.168.1.21
+    hosts deny = ALL
+
+    # Disable printing services
+    load printers = no
+    disable spoolss = yes
+
+    # Logging (maximum log size in KiB)
+    log level = 2
+    max log size = 256
+
+[retro]
+    comment = Retro Development
+    path = /srv/smb/retro
+    browseable = yes
+    read only = no
+
+    # Customize: must match SAMBA_USER in .env
+    valid users = myuser
+
+    # Samba applies these masks at creation. Typical Unix modes are 0644 for
+    # regular files and 0755 for directories.
+    create mask = 0644
+    directory mask = 0755   

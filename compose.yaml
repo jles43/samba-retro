@@ -1,0 +1,41 @@
+services:
+  samba:
+    image: samba-retro:3.0.37
+    build:
+      context: .
+      args:
+        SAMBA_USER: ${SAMBA_USER:?Set SAMBA_USER in .env}
+        SAMBA_UID: ${SAMBA_UID:?Set SAMBA_UID in .env}
+        SAMBA_GID: ${SAMBA_GID:?Set SAMBA_GID in .env}
+    container_name: samba-retro
+    network_mode: host
+    restart: unless-stopped
+
+    volumes:
+      - type: bind
+        source: ./smb.conf
+        target: /opt/samba/lib/smb.conf
+        read_only: true
+        bind:
+          selinux: Z
+          create_host_path: false
+      - type: bind
+        source: /srv/smb/private
+        target: /opt/samba/private
+        bind:
+          selinux: Z
+          create_host_path: false
+      - type: bind
+        source: /srv/smb/retro
+        target: /srv/smb/retro
+        bind:
+          selinux: Z
+          create_host_path: false
+
+    command: ["sh", "-c", "nmbd -D && exec smbd -F -S"]
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
