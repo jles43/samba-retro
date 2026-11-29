@@ -1,0 +1,17 @@
+Subject: smbd: allow zero search attributes for SMB1 wildcard delete
+
+SMB_COM_DELETE uses zero SearchAttributes to select ordinary files.
+Let the existing attribute and access checks evaluate those candidates.
+
+--- a/source/smbd/reply.c
++++ b/source/smbd/reply.c
+@@ -1866,7 +1866,8 @@
+ 	}
+ 
+ 	dirtype &= (aDIR|aARCH|aRONLY|aHIDDEN|aSYSTEM);
+-	if (!dirtype) {
++	/* Zero SearchAttributes selects ordinary files. */
++	if (!dirtype && dirtype_orig != 0) {
+ 		return NT_STATUS_NO_SUCH_FILE;
+ 	}
+ 

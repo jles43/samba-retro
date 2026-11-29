@@ -14,6 +14,8 @@ COPY samba-3.0.37.tar.gz .
 RUN tar xzf samba-3.0.37.tar.gz
 COPY patches/0001-smb1-search-directory-cookies.patch /build/
 RUN patch -d /build/samba-3.0.37 -p1 < /build/0001-smb1-search-directory-cookies.patch
+COPY patches/0002-smb1-delete-zero-search-attributes.patch /build/
+RUN patch -d /build/samba-3.0.37 -p1 < /build/0002-smb1-delete-zero-search-attributes.patch
 
 WORKDIR /build/samba-3.0.37/source
 
