@@ -12,25 +12,9 @@ services:
     restart: unless-stopped
 
     volumes:
-      - type: bind
-        source: ./smb.conf
-        target: /opt/samba/lib/smb.conf
-        read_only: true
-        bind:
-          selinux: Z
-          create_host_path: false
-      - type: bind
-        source: /srv/smb/private
-        target: /opt/samba/private
-        bind:
-          selinux: Z
-          create_host_path: false
-      - type: bind
-        source: /srv/smb/retro
-        target: /srv/smb/retro
-        bind:
-          selinux: Z
-          create_host_path: false
+      - ./smb.conf:/opt/samba/lib/smb.conf:ro,Z
+      - /srv/smb/private:/opt/samba/private:Z
+      - /srv/smb/retro:/srv/smb/retro:Z
 
     command: ["sh", "-c", "nmbd -D && exec smbd -F -S"]
 

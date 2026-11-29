@@ -3,7 +3,7 @@
 FROM debian/eol:lenny AS builder
 
 RUN apt-get update
-RUN apt-get install -y cpio
+RUN apt-get install -y cpio patch
 RUN apt-get install -y --no-install-recommends \
     build-essential \
     libpopt-dev
@@ -12,6 +12,8 @@ WORKDIR /build
 
 COPY samba-3.0.37.tar.gz .
 RUN tar xzf samba-3.0.37.tar.gz
+COPY patches/0001-smb1-search-directory-cookies.patch /build/
+RUN patch -d /build/samba-3.0.37 -p1 < /build/0001-smb1-search-directory-cookies.patch
 
 WORKDIR /build/samba-3.0.37/source
 
