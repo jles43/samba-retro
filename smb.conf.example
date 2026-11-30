@@ -51,6 +51,9 @@
     # Customize: must match SAMBA_USER in .env
     valid users = myuser
 
+    # Persist DOS attributes such as HIDDEN on files and directories.
+    store dos attributes = yes
+
     # Samba applies these masks at creation. Typical Unix modes are 0644 for
     # regular files and 0755 for directories.
     create mask = 0644
