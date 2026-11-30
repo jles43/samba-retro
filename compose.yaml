@@ -11,6 +11,9 @@ services:
     network_mode: host
     restart: unless-stopped
 
+    environment:
+      TZ: ${TZ:-UTC}
+
     volumes:
       - ./smb.conf:/opt/samba/lib/smb.conf:ro,Z
       - /srv/smb/private:/opt/samba/private:Z

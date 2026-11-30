@@ -73,6 +73,16 @@ The current base image includes a group with GID `100`. If you change the base i
 
 Before starting the server, adjust `smb.conf` as described in [Network configuration](#network-configuration).
 
+### Container time zone
+
+The `TZ` setting controls the Samba server’s local time. This matters for legacy SMB clients because the `SMB_DATE` and `SMB_TIME` fields represent server-local time.
+
+If the Linux host and retro clients use the same time zone, set that time zone in your local `.env` so the clients display file times in their local time.
+
+Compose defaults to UTC when `TZ` is unset or empty. To use another time zone, set its IANA name in your local `.env`, for example `TZ=Europe/Berlin`. To select UTC explicitly, set `TZ=UTC`.
+
+For a running service, apply the change with `docker compose up -d --no-build` from the project root. No image rebuild is required.
+
 ## Build the image
 
 ```sh
